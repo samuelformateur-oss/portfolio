@@ -22,7 +22,10 @@ p{margin:0}
 .wrap{max-width:1240px;margin:0 auto}
 nav{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff}
 nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
-nav b{font-weight:900;margin-right:auto}
+nav .brand{font-weight:900;margin-right:auto;font-size:clamp(22px,2.4vw,28px);color:#fff;padding:6px 0}
+.hero .shot{margin:0;align-self:end}
+.hero .shot img{width:100%;height:auto;display:block;border-radius:16px 16px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.25)}
+.hero .shot figcaption{font-size:14px;color:#cfe3e7;padding:10px 4px 14px}
 nav .scroll{display:flex;gap:18px;overflow-x:auto}
 nav a{color:#E8F1F3;text-decoration:none;font-weight:700;padding:10px 0;white-space:nowrap}
 nav a:hover,nav a:focus-visible{text-decoration:underline}
@@ -35,7 +38,6 @@ nav a:hover,nav a:focus-visible{text-decoration:underline}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:900;text-decoration:none;border:2px solid #E8F1F3;color:#fff;background:transparent;font:inherit;font-weight:900;cursor:pointer}
 .btn.solid{background:var(--sun);border-color:var(--sun);color:#1f2937}
 .btn:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.pool{width:100%;height:auto;display:block}
 .figs{background:var(--mist)}
 .figs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px}
 .fig strong{display:block;font-size:clamp(34px,4vw,48px);font-weight:900;color:var(--tealink);line-height:1}
@@ -64,10 +66,15 @@ nav a:hover,nav a:focus-visible{text-decoration:underline}
 .card .vis{aspect-ratio:16/9;background:var(--mist);display:grid;place-items:center;color:var(--tealink)}
 .card .vis svg{width:64px;height:64px}
 .card .vis img{width:100%;height:100%;object-fit:cover;display:block}
+.card .vis.fit{background:#1b2f4a}
+.card .vis.fit img{object-fit:contain}
+dialog .emb{position:relative;overflow:hidden;border-radius:12px;background:#0b2a31}
+dialog .emb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#di{display:flex;flex-direction:column;gap:12px}
 dialog .shot{width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
 dialog .lk{display:flex;flex-wrap:wrap;gap:10px}
 dialog .lk a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;line-height:1.3;border-radius:999px;border:2px solid var(--teal);font-weight:900;text-decoration:none}
-dialog.wide{max-width:min(1100px,94vw)}
+dialog.wide{max-width:min(1100px,94vw);width:min(1100px,94vw)}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
 .shots figure{margin:0;display:flex;flex-direction:column;gap:10px}
 .shots button{padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);cursor:zoom-in}
@@ -100,13 +107,11 @@ dialog .close{align-self:flex-end;min-height:44px;min-width:44px;border-radius:9
 .contact .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .contact button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--teal);background:var(--teal);color:#fff;font:inherit;font-weight:900;cursor:pointer}
 footer{padding:20px max(5vw,16px);color:var(--mute);font-size:14px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lane{animation:none!important}}
-.lane{animation:drift 9s linear infinite}
-@keyframes drift{to{transform:translateX(-56px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
-<nav><div class="wrap"><b>Samuel Toumi</b><div class="scroll"><a href="#cas">Étude de cas</a><a href="#productions">Productions</a><a href="#plateforme">Plateforme</a><a href="#methode">Méthode</a><a href="#services">Services</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></div></div></nav>
+<body id="top">
+<nav><div class="wrap"><a class="brand" href="#top" aria-label="Samuel Toumi, retour en haut de page">Samuel Toumi</a><div class="scroll"><a href="#cas">Étude de cas</a><a href="#productions">Productions</a><a href="#plateforme">Plateforme</a><a href="#methode">Méthode</a><a href="#services">Services</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></div></div></nav>
 
 <header class="band hero"><div class="wrap">
 <div>
@@ -115,26 +120,7 @@ footer{padding:20px max(5vw,16px);color:var(--mute);font-size:14px}
 <p class="who">Diplômé du DU CAFEL (Université Paris Nanterre, 2025, mention Très Bien). Formateur depuis 2013, j'anime des classes virtuelles depuis 2015. Missions à distance dans tout l'espace francophone.</p>
 <div class="cta"><a class="btn solid" href="#cas">Voir l'étude de cas</a><a class="btn" href="#contact">Me contacter</a></div>
 </div>
-<svg class="pool" viewBox="0 0 560 330" role="img" aria-label="Bassin à trois lignes d'eau représentant la formation hybride : présentiel 50 %, classes virtuelles 25 %, e-learning 25 %">
-<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8a9c"/><stop offset="1" stop-color="#0b4a57"/></linearGradient><clipPath id="c"><rect x="20" y="20" width="520" height="310" rx="18"/></clipPath></defs>
-<rect x="20" y="20" width="520" height="310" rx="18" fill="url(#w)"/>
-<g clip-path="url(#c)">
-<path d="M20 60 Q140 44 280 62 T540 56 V20 H20Z" fill="#ffffff" opacity=".08"/>
-<g class="lane"><g fill="#E8F1F3">
-<rect x="0" y="120" width="640" height="6" rx="3" opacity=".55"/>
-<rect x="0" y="210" width="640" height="6" rx="3" opacity=".55"/></g>
-<g fill="#F2A541"><circle cx="40" cy="123" r="7"/><circle cx="96" cy="123" r="7"/><circle cx="152" cy="123" r="7"/><circle cx="208" cy="123" r="7"/><circle cx="264" cy="123" r="7"/><circle cx="320" cy="123" r="7"/><circle cx="376" cy="123" r="7"/><circle cx="432" cy="123" r="7"/><circle cx="488" cy="123" r="7"/><circle cx="544" cy="123" r="7"/><circle cx="600" cy="123" r="7"/></g>
-<g fill="#ffffff"><circle cx="40" cy="213" r="7"/><circle cx="96" cy="213" r="7"/><circle cx="152" cy="213" r="7"/><circle cx="208" cy="213" r="7"/><circle cx="264" cy="213" r="7"/><circle cx="320" cy="213" r="7"/><circle cx="376" cy="213" r="7"/><circle cx="432" cy="213" r="7"/><circle cx="488" cy="213" r="7"/><circle cx="544" cy="213" r="7"/><circle cx="600" cy="213" r="7"/></g></g>
-<rect x="20" y="300" width="520" height="30" fill="#073b45" opacity=".5"/>
-</g>
-<g font-family="Lato,Arial,sans-serif" fill="#ffffff">
-<text x="44" y="78" font-size="15" font-weight="700" opacity=".85">Ligne 1</text><text x="44" y="104" font-size="22" font-weight="900">Présentiel · 50 %</text>
-<text x="44" y="168" font-size="15" font-weight="700" opacity=".85">Ligne 2</text><text x="44" y="194" font-size="22" font-weight="900">Classes virtuelles · 25 %</text>
-<text x="44" y="256" font-size="15" font-weight="700" opacity=".85">Ligne 3</text><text x="44" y="282" font-size="22" font-weight="900">E-learning asynchrone · 25 %</text>
-</g>
-<rect x="452" y="236" width="70" height="46" rx="8" fill="#ffffff"/><path d="M480 248 L498 259 L480 270Z" fill="#0F5E6E"/>
-<rect x="452" y="148" width="70" height="46" rx="8" fill="#ffffff" opacity=".9"/><circle cx="476" cy="168" r="7" fill="#0F5E6E"/><circle cx="498" cy="168" r="7" fill="#0F5E6E"/><rect x="466" y="178" width="42" height="6" rx="3" fill="#0F5E6E"/>
-</svg>
+<figure class="shot"><img src="img/kumullus-echanges-cellulaires.jpg" alt="Extrait du module vidéo interactif « Les échanges cellulaires », conçu sous Kumullus : schéma capillaire, liquide interstitiel et cellule, formateur en incrustation"><figcaption>Extrait d'un module vidéo interactif que j'ai conçu et produit (Kumullus).</figcaption></figure>
 </div></header>
 
 <section class="band figs" aria-label="Chiffres clés"><div class="wrap">
@@ -249,31 +235,34 @@ footer{padding:20px max(5vw,16px);color:var(--mute);font-size:14px}
 const ico={video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',short:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 9l3 2-3 2z" fill="currentColor"/></svg>',audio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>',proto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="17" r="3"/></svg>'};
 const cats=[['all','Tout'],['video','Vidéo interactive'],['short','Short learning'],['audio','Podcasts'],['proto','Modules auteur et prototypes']];
 const items=[
-{c:'video',t:'Vidéos interactives Kumullus',n:'27 modules',img:'img/kumullus-echanges-cellulaires.jpg',alt:'Module Kumullus « Les échanges cellulaires » : schéma capillaire, liquide interstitiel, cellule, et formateur en incrustation',p:'Modules de 40 min à 1 h, activités incluses, pour le BPJEPS AAN hybride. Diffusés sur le LMS en SCORM et en direct via Kumullus. Ci-dessus : « Les échanges cellulaires », module « Connaissances du corps humain ».',ls:[['Cours n°2 : De l’ADN aux organes (série « Comprendre le corps humain »)','https://airapi.kumullus.com/api/v1/kumullus/6b127c24d01004295a1e8d6e/deploy'],['Cours n°6 : Les publics à besoins particuliers (série « Comprendre les caractéristiques des différents publics »)','https://airapi.kumullus.com/api/v1/kumullus/6adcc30306248727b84e2b7e/deploy'],['Cours n°4 : Le Plan d’organisation de la surveillance et des secours (série « Réglementation des activités »)','https://airapi.kumullus.com/api/v1/kumullus/68ff98dfcc89a0e7e5f32250/deploy']]},
-{c:'video',t:'« La notion de système »',n:'Module Kumullus',p:'Module e-learning interactif conçu sous Kumullus.'},
-{c:'short',t:'Short learning Animaker',n:'7 modules',p:'Capsules animées de 5 à 7 min.',ls:[['UC4 – La natation scolaire','https://www.youtube.com/watch?v=SdRSdACmENw'],['UC4 – Le POSS','https://www.youtube.com/watch?v=zNYzAaSsrbM']]},
-{c:'audio',t:'Podcast « Ma Formation Prépa-Sports »',n:'Une dizaine d’épisodes',p:'Le podcast qui prolonge les modules e-learning et rythme le parcours BPJEPS : compléments pratiques, témoignages et éclairages concrets pour approfondir les notions clés de la formation. Épisodes courts, de 10 à 15 min, à écouter partout. Diffusés sur la plateforme et sur Spotify.',ls:[['Écouter le podcast sur Spotify','https://open.spotify.com/show/0HQfDYd2nCC5jRlyIR840E']]},
-{c:'audio',t:'« Prévenir les noyades : de l’aisance aquatique au savoir-nager »',n:'Podcast',p:'Épisode du podcast « Ma Formation Prépa-Sports » consacré à la prévention des noyades.'},
-{c:'proto',t:'Modules Autrice',n:'2 modules',img:'img/autrice-uc4-intro.jpg',alt:'Page d’accueil du module Autrice « UC4 Réglementation, cours n°5 : le Code de santé publique »',img2:'img/autrice-uc4-csp.jpg',alt2:'Page de contenu illustrée « Le Code de la santé publique : un pilier réglementaire »',p:'Modules auteur produits sous Autrice et exportés en SCORM. Exemple : « UC4 Réglementation, cours n°5 : le Code de santé publique », appliqué aux piscines à usage collectif. Trois objectifs (identifier les obligations, appliquer les valeurs de référence, utiliser le carnet sanitaire). Méthode : micro-cours et activités (QCM, vrai/faux, appariements, cas pratiques) avec feedbacks explicatifs. Durée indicative 1 h 30 ; validation par un quiz sommatif ≥ 80 % et une mini étude de cas.'},
-{c:'proto',t:'« Lutter contre les violences dans le sport »',n:'Prototype Articulate Storyline 360',p:'Prototype réalisé pour le mémoire du DU CAFEL : navigation guidée et avatars. Il prépare une séquence en présentiel où les cas sont débattus collectivement.'},
+{c:'video',t:'Vidéos interactives Kumullus',n:'27 modules',imgs:[['img/kumullus-echanges-cellulaires.jpg','Module Kumullus « Les échanges cellulaires » : schéma capillaire, liquide interstitiel, cellule, et formateur en incrustation']],p:'Modules de 40 min à 1 h, activités incluses, pour le BPJEPS AAN hybride. Diffusés sur le LMS en SCORM et en direct via Kumullus. Ci-dessus : « Les échanges cellulaires », module « Connaissances du corps humain ».',ls:[['Cours n°2 : De l’ADN aux organes (série « Comprendre le corps humain »)','https://airapi.kumullus.com/api/v1/kumullus/6b127c24d01004295a1e8d6e/deploy'],['Cours n°6 : Les publics à besoins particuliers (série « Comprendre les caractéristiques des différents publics »)','https://airapi.kumullus.com/api/v1/kumullus/6adcc30306248727b84e2b7e/deploy'],['Cours n°4 : Le Plan d’organisation de la surveillance et des secours (série « Réglementation des activités »)','https://airapi.kumullus.com/api/v1/kumullus/68ff98dfcc89a0e7e5f32250/deploy']]},
+{c:'video',t:'« La notion de système »',n:'Module Kumullus',imgs:[['img/kumullus-notion-systeme.jpg','Écran d’accueil du module « La notion de système » : « Et si comprendre le mouvement, c’était d’abord explorer les liens entre les systèmes de notre corps ? »']],p:'Module e-learning interactif conçu sous Kumullus. Lancez-le ci-dessous.',emb:{src:'https://airapi.kumullus.com/api/v1/kumullus/6af98016709d10d373615a86/deploy',ratio:'65.25%',t:'Module Kumullus « La notion de système »'},ls:[['Ouvrir le module dans un nouvel onglet','https://airapi.kumullus.com/api/v1/kumullus/6af98016709d10d373615a86/deploy']]},
+{c:'short',t:'Short learning Animaker',n:'7 modules',imgs:[['img/animaker-natation-scolaire.jpg','Capsule animée « Réglementation natation scolaire » : personnage animé dans le hall d’une piscine']],p:'Capsules animées de 5 à 7 min.',ls:[['UC4 – La natation scolaire','https://www.youtube.com/watch?v=SdRSdACmENw'],['UC4 – Le POSS','https://www.youtube.com/watch?v=zNYzAaSsrbM']]},
+{c:'audio',t:'Podcast « Ma Formation Prépa-Sports »',n:'Une dizaine d’épisodes',fit:1,imgs:[['img/podcast-cover.jpg','Visuel du podcast « Ma Formation Prépa-Sports » : casque audio autour d’un ballon']],p:'Le podcast qui prolonge les modules e-learning et rythme le parcours BPJEPS : compléments pratiques, témoignages et éclairages concrets pour approfondir les notions clés de la formation. Épisodes courts, de 10 à 15 min, à écouter partout. Diffusés sur la plateforme et sur Spotify.',ls:[['Écouter le podcast sur Spotify','https://open.spotify.com/show/0HQfDYd2nCC5jRlyIR840E']]},
+{c:'audio',t:'« Prévenir les noyades : de l’aisance aquatique au savoir-nager »',n:'Podcast',fit:1,imgs:[['img/podcast-cover.jpg','Visuel du podcast « Ma Formation Prépa-Sports »']],p:'Épisode du podcast « Ma Formation Prépa-Sports » consacré à la prévention des noyades. Écoutez-le ci-dessous.',emb:{src:'https://open.spotify.com/embed/episode/1vxw3QOKf6OtyaaGfWifIz',h:352,t:'Épisode « Prévenir les noyades » sur Spotify'},ls:[['Écouter l’épisode sur Spotify','https://open.spotify.com/episode/1vxw3QOKf6OtyaaGfWifIz']]},
+{c:'proto',t:'Modules Autrice',n:'2 modules',imgs:[['img/autrice-uc4-intro.jpg','Page d’accueil du module Autrice « UC4 Réglementation, cours n°5 : le Code de santé publique »'],['img/autrice-uc4-csp.jpg','Page de contenu illustrée « Le Code de la santé publique : un pilier réglementaire »']],p:'Modules auteur produits sous Autrice et exportés en SCORM. Exemple : « UC4 Réglementation, cours n°5 : le Code de santé publique », appliqué aux piscines à usage collectif. Trois objectifs (identifier les obligations, appliquer les valeurs de référence, utiliser le carnet sanitaire). Méthode : micro-cours et activités (QCM, vrai/faux, appariements, cas pratiques) avec feedbacks explicatifs. Durée indicative 1 h 30 ; validation par un quiz sommatif ≥ 80 % et une mini étude de cas.'},
+{c:'proto',t:'« Lutter contre les violences dans le sport »',n:'Module Articulate Storyline 360',imgs:[['img/storyline-violences-accueil.jpg','Écran d’accueil du module « Lutter contre les violences dans le sport » : module sonorisé, durée 30 minutes, numéri-badge'],['img/storyline-violences-objectifs.jpg','Ligne du parcours de formation en stations et objectifs du module, avec le formateur en vidéo'],['img/storyline-violences-activite.jpg','Activité « Saurais-tu les reconnaître ? » sur les différentes formes de violence dans le sport']],p:'Conçu pendant le DU CAFEL, puis déployé sur la plateforme de formation des stagiaires du BPJEPS AAN. Navigation guidée par une ligne de parcours en stations (de quoi parle-t-on, mécanismes, mieux prévenir, conclusion, scores), avatars et vidéos du formateur. Module sonorisé de 30 min, avec trois objectifs : identifier les cas de violence et de maltraitance, différencier les comportements et contextualiser les situations, établir une prévention et une protection adaptées. Il prépare une séquence en présentiel où les cas sont débattus collectivement.'},
 {c:'proto',t:'Modules VTS Editor et Sphère (réalité virtuelle)',n:'Projets du DU CAFEL',p:'Un scénario pédagogique en 3D sous VTS Editor et un module en réalité virtuelle sous Sphère, réalisés en équipe.'}];
 const f=document.getElementById('f'),g=document.getElementById('g'),d=document.getElementById('d');
 let cur='all';
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function draw(){
 f.innerHTML=cats.map(([k,v])=>`<button type="button" id="f-${k}" data-k="${k}" aria-pressed="${k===cur}">${v}</button>`).join('');
-g.innerHTML=items.map((it,i)=>(cur==='all'||it.c===cur)?`<button type="button" class="card" data-i="${i}"><span class="vis">${it.img?`<img src="${it.img}" alt="" loading="lazy">`:ico[it.c]}</span><span class="txt"><span class="tag">${esc(cats.find(c=>c[0]===it.c)[1])}</span><span class="h3" style="font-weight:900;font-size:18px">${esc(it.t)}</span><span class="n">${esc(it.n)}</span></span></button>`:'').join('');
+g.innerHTML=items.map((it,i)=>(cur==='all'||it.c===cur)?`<button type="button" class="card" data-i="${i}"><span class="vis${it.fit?' fit':''}">${it.imgs?`<img src="${it.imgs[0][0]}" alt="" loading="lazy">`:ico[it.c]}</span><span class="txt"><span class="tag">${esc(cats.find(c=>c[0]===it.c)[1])}</span><span class="h3" style="font-weight:900;font-size:18px">${esc(it.t)}</span><span class="n">${esc(it.n)}</span></span></button>`:'').join('');
 }
 f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;draw();try{localStorage.setItem('pf-cat',cur)}catch(_){} });
 g.addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;const it=items[b.dataset.i];
 document.getElementById('dt').textContent=cats.find(c=>c[0]===it.c)[1]+' · '+it.n;
 document.getElementById('dh').textContent=it.t;document.getElementById('dp').textContent=it.p;
 const di=document.getElementById('di');di.textContent='';
-[[it.img,it.alt],[it.img2,it.alt2]].forEach(([u,a])=>{if(!u)return;const im=document.createElement('img');im.className='shot';im.src=u;im.alt=a||'';di.appendChild(im)});
+d.classList.toggle('wide',!!it.emb||(it.imgs||[]).length>1);
+if(it.emb){const w=document.createElement('div');w.className='emb';if(it.emb.ratio){w.style.paddingTop=it.emb.ratio}else{w.style.height=it.emb.h+'px'}const f=document.createElement('iframe');f.src=it.emb.src;f.title=it.emb.t;f.loading='lazy';f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';f.setAttribute('allowfullscreen','');w.appendChild(f);di.appendChild(w)}
+else (it.imgs||[]).forEach(([u,a])=>{const im=document.createElement('img');im.className='shot';im.src=u;im.alt=a||'';im.loading='lazy';di.appendChild(im)});
 const dl=document.getElementById('dl');dl.textContent='';
 (it.ls||[]).forEach(([t,u])=>{const a=document.createElement('a');a.href=u;a.textContent=t;a.target='_blank';a.rel='noopener';dl.appendChild(a)});
 if(d.showModal)d.showModal();});
 document.getElementById('x').addEventListener('click',()=>d.close());
+d.addEventListener('close',()=>{document.getElementById('di').textContent=''});
 const z=document.getElementById('z'),zi=document.getElementById('zi');
 document.getElementById('sh').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;zi.src=b.dataset.src;zi.alt=b.querySelector('img').alt;if(z.showModal)z.showModal()});
 document.getElementById('zx').addEventListener('click',()=>z.close());
